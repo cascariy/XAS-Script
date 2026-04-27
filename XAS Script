@@ -1,0 +1,215 @@
+-- XAS SCRIPT | PREMIUM VIP EDITION
+-- CODED FOR: YIGIT BABA
+local Plr = game.Players.LocalPlayer
+local Core = game:GetService("CoreGui")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local Lighting = game:GetService("Lighting")
+
+-- ESKİ KALINTILARI YOK ET
+for _, v in pairs(Core:GetChildren()) do
+    if v.Name == "XAS_Premium" then v:Destroy() end
+end
+
+-- PREMIUM GUI (EKRAN)
+local Screen = Instance.new("ScreenGui")
+Screen.Name = "XAS_Premium"
+Screen.Parent = Core
+
+-- ANA PANEL (KAYDIRILABİLİR - MOBİL UYUMLU)
+local Main = Instance.new("Frame")
+Main.Name = "XAS_Main"
+Main.Parent = Screen
+Main.BackgroundColor3 = Color3.fromRGB(10, 10, 15) -- Gece Siyahı
+Main.BorderSizePixel = 0
+Main.Position = UDim2.new(0.5, -140, 0.4, -200)
+Main.Size = UDim2.new(0, 280, 0, 450)
+Main.Active = true
+Main.Draggable = true
+
+-- VIP KENARLIK (ELEKTRİK MAVİSİ)
+local Stroke = Instance.new("UIStroke")
+Stroke.Parent = Main
+Stroke.Color = Color3.fromRGB(0, 229, 255) -- Cyan / Neon Mavi
+Stroke.Thickness = 3
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 12)
+
+-- BAŞLIK (LOGO)
+local Title = Instance.new("TextLabel")
+Title.Parent = Main
+Title.BackgroundColor3 = Color3.fromRGB(0, 229, 255)
+Title.Size = UDim2.new(1, 0, 0, 45)
+Title.Font = Enum.Font.GothamBlack
+Title.Text = "XAS SCRIPT | PREMIUM"
+Title.TextColor3 = Color3.new(0, 0, 0)
+Title.TextSize = 18
+Instance.new("UICorner", Title).CornerRadius = UDim.new(0, 12)
+
+-- KAYDIRMA ALANI (BÜTÜN ÖZELLİKLER BURAYA SIĞAR)
+local Scroll = Instance.new("ScrollingFrame")
+Scroll.Parent = Main
+Scroll.Size = UDim2.new(1, 0, 1, -55)
+Scroll.Position = UDim2.new(0, 0, 0, 50)
+Scroll.BackgroundTransparency = 1
+Scroll.ScrollBarThickness = 5
+Scroll.ScrollBarImageColor3 = Color3.fromRGB(0, 229, 255)
+Scroll.CanvasSize = UDim2.new(0, 0, 0, 550) -- Aşağı doğru uzar
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Parent = Scroll
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.Padding = UDim.new(0, 8)
+UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+-- --- VIP FONKSİYONLAR ---
+
+local function CreatePremiumBtn(text, func)
+    local Btn = Instance.new("TextButton")
+    Btn.Parent = Scroll
+    Btn.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+    Btn.Size = UDim2.new(0.9, 0, 0, 40)
+    Btn.Font = Enum.Font.GothamBold
+    Btn.Text = text
+    Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Btn.TextSize = 14
+    
+    local BCorner = Instance.new("UICorner")
+    BCorner.CornerRadius = UDim.new(0, 6)
+    BCorner.Parent = Btn
+    
+    local BStroke = Instance.new("UIStroke")
+    BStroke.Parent = Btn
+    BStroke.Color = Color3.fromRGB(50, 50, 60)
+    BStroke.Thickness = 1
+    
+    Btn.MouseButton1Click:Connect(function()
+        Btn.TextColor3 = Color3.fromRGB(0, 229, 255) -- Basınca mavi olur
+        task.wait(0.2)
+        Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        func()
+    end)
+end
+
+-- 1. DEV HITBOX (ADAMLARI VURMAK İMKANSIZ KILINIR)
+local HitboxEnabled = false
+CreatePremiumBtn("🎯 HITBOX GENİŞLET (KOLAY VURUŞ)", function()
+    HitboxEnabled = not HitboxEnabled
+    RunService.RenderStepped:Connect(function()
+        if HitboxEnabled then
+            for _, v in pairs(game.Players:GetPlayers()) do
+                if v ~= Plr and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+                    v.Character.HumanoidRootPart.Size = Vector3.new(15, 15, 15)
+                    v.Character.HumanoidRootPart.Transparency = 0.7
+                    v.Character.HumanoidRootPart.BrickColor = BrickColor.new("Bright blue")
+                    v.Character.HumanoidRootPart.CanCollide = false
+                end
+            end
+        end
+    end)
+end)
+
+-- 2. MATRIX FLY (PÜRÜZSÜZ UÇUŞ)
+local Flying = false
+local BV = nil
+CreatePremiumBtn("✈️ MATRIX FLY (YÖNLENDİRMELİ)", function()
+    Flying = not Flying
+    local Root = Plr.Character:FindFirstChild("HumanoidRootPart")
+    if Flying and Root then
+        BV = Instance.new("BodyVelocity", Root)
+        BV.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+        task.spawn(function()
+            while Flying and Root and BV do
+                if Plr.Character.Humanoid.MoveDirection.Magnitude > 0 then
+                    BV.Velocity = Workspace.CurrentCamera.CFrame.LookVector * 65
+                else
+                    BV.Velocity = Vector3.new(0, 0, 0)
+                end
+                RunService.RenderStepped:Wait()
+            end
+        end)
+    else
+        if BV then BV:Destroy() end
+    end
+end)
+
+-- 3. PREMIUM ESP (RÖNTGEN)
+local ESPEnabled = false
+CreatePremiumBtn("👁️ VIP ESP (RÖNTGEN)", function()
+    ESPEnabled = not ESPEnabled
+    if ESPEnabled then
+        for _, p in pairs(game.Players:GetPlayers()) do
+            if p ~= Plr and p.Character then
+                local hl = Instance.new("Highlight", p.Character)
+                hl.Name = "XAS_ESP"
+                hl.FillColor = Color3.fromRGB(0, 229, 255)
+                hl.OutlineColor = Color3.new(1, 1, 1)
+                hl.AlwaysOnTop = true
+            end
+        end
+    else
+        for _, v in pairs(Workspace:GetDescendants()) do
+            if v.Name == "XAS_ESP" then v:Destroy() end
+        end
+    end
+end)
+
+-- 4. GECEYİ GÜNDÜZ YAP (FULLBRIGHT)
+CreatePremiumBtn("☀️ FULLBRIGHT (KARANLIĞI SİL)", function()
+    Lighting.Brightness = 2
+    Lighting.ClockTime = 14
+    Lighting.FogEnd = 100000
+    Lighting.GlobalShadows = false
+    Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
+end)
+
+-- 5. SPINBOT (MEVLANA MODU - TROLL İÇİN EFSANE)
+local Spin = false
+CreatePremiumBtn("🌪️ SPINBOT (MEVLANA MODU)", function()
+    Spin = not Spin
+    task.spawn(function()
+        while Spin and Plr.Character do
+            Plr.Character.HumanoidRootPart.CFrame = Plr.Character.HumanoidRootPart.CFrame * CFrame.Angles(0, math.rad(50), 0)
+            task.wait()
+        end
+    end)
+end)
+
+-- 6. NOCLIP
+CreatePremiumBtn("👻 NOCLIP (DUVARLARDAN GEÇ)", function()
+    RunService.Stepped:Connect(function()
+        for _, v in pairs(Plr.Character:GetDescendants()) do
+            if v:IsA("BasePart") then v.CanCollide = false end
+        end
+    end)
+end)
+
+-- 7. GOD SPEED & JUMP
+CreatePremiumBtn("⚡ TANRI MODU (HIZ & ZIPLAMA)", function()
+    Plr.Character.Humanoid.WalkSpeed = 120
+    Plr.Character.Humanoid.JumpPower = 200
+    Plr.Character.Humanoid.UseJumpPower = true
+end)
+
+-- 8. TIKLA VE IŞINLAN (SİHİRLİ DEĞNEK)
+CreatePremiumBtn("🪄 SİHİRLİ IŞINLANMA (ALET)", function()
+    local Tool = Instance.new("Tool", Plr.Backpack)
+    Tool.Name = "XAS Işınlayıcı"
+    Tool.RequiresHandle = false
+    Tool.Activated:Connect(function()
+        local Mouse = Plr:GetMouse()
+        if Mouse.Target then
+            Plr.Character.HumanoidRootPart.CFrame = CFrame.new(Mouse.Hit.p + Vector3.new(0, 3, 0))
+        end
+    end)
+end)
+
+-- 9. KAPATMA
+local CloseBtn = Instance.new("TextButton", Main)
+CloseBtn.Size = UDim2.new(0.9, 0, 0, 35)
+CloseBtn.Position = UDim2.new(0.05, 0, 1, -40)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+CloseBtn.TextColor3 = Color3.new(1, 1, 1)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Text = "❌ XAS SCRIPT KAPAT"
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 6)
+CloseBtn.MouseButton1Click:Connect(function() Screen:Destroy() end)
